@@ -40,6 +40,25 @@
   --transition: 0.3s ease;
 }
 
+/* 다크 테마: 변수 값만 바꾸면 전체 색이 바뀐다 */
+[data-theme="dark"] {
+  --color-bg: #12141c;
+  --color-bg-soft: #181b25;
+  --color-surface: #1e2230;
+  --color-text: #e8eaf2;
+  --color-text-muted: #a2a8ba;
+  --color-primary: #facc15;
+  --color-primary-hover: #fde047;
+  --color-primary-soft: #3a3214;
+  --color-border: #2d3244;
+  --color-error: #f87171;
+  --color-success: #4ade80;
+  --color-header-scrolled: rgba(18, 20, 28, 0.92);
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+
 
 /* =========================================================
    2. 기본 설정
@@ -753,4 +772,11 @@ button {
     opacity: 1;
     transform: none;
   }
+}
+
+/* 다크 모드: 밝은 노랑 버튼 위 글자를 어둡게 해서 잘 보이게 */
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .filter-btn.active,
+[data-theme="dark"] .scroll-top {
+  color: #12141c;
 }

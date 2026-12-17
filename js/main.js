@@ -31,6 +31,34 @@ const filterButtons = document.querySelector('#filter-buttons');
 const form = document.querySelector('#contact-form');
 const formSuccess = document.querySelector('#form-success');
 
+
+// =========================================================
+// 흐름 1. 다크 모드: 클릭 → theme 상태 변경 → 전체 색 변경
+// =========================================================
+const getInitialTheme = () => {
+  const saved = localStorage.getItem('theme');
+  if (saved) return saved;
+  // (보너스) 저장된 값이 없으면 시스템 설정을 따름
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+};
+
+let theme = getInitialTheme();
+
+const renderTheme = () => {
+  root.setAttribute('data-theme', theme);
+  themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+  themeToggle.setAttribute('aria-label', theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+};
+
+themeToggle.addEventListener('click', () => {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('theme', theme);
+  renderTheme();
+});
+
+renderTheme();
+
+
 // =========================================================
 // 흐름 2. 햄버거 메뉴: 클릭 → 열림 상태 변경 → 메뉴 표시/숨김
 // =========================================================
