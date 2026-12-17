@@ -1,7 +1,7 @@
 // =========================================================
 // 설정값 (README에 적어 둔 기준값)
 // =========================================================
-const GITHUB_USERNAME = 'your-github-id';   // ← 본인 GitHub 아이디로 바꾸기
+const GITHUB_USERNAME = 'sjchaa';   // GitHub 사용자명
 const API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`;
 const SCROLL_TOP_THRESHOLD = 300;          // 스크롤 탑 버튼 표시 기준(px)
 const HEADER_SCROLL_THRESHOLD = 60;        // 네비게이션 배경 변경 기준(px)
@@ -137,6 +137,117 @@ const startTyping = () => {
 };
 
 startTyping();
+
+// =========================================================
+// 흐름 3. GitHub 프로젝트: API 호출 → 상태 변경 → 섹션 렌더링
+// 상태: 'loading' | 'success' | 'empty' | 'error'
+// =========================================================
+const projectsState = {
+  status: 'loading',
+  repos: [],
+  filter: 'All',
+};
+
+// 저장소 설명 등 외부 데이터를 innerHTML에 넣기 전에 특수문자 처리
+const escapeHTML = (str = '') =>
+  str.replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[ch]));
+
+const createCardHTML = ({ name, description, language, stargazers_count, html_url }) => `
+  <article class="project-card">
+    <h3 class="project-name">
+      <a href="${html_url}" target="_blank" rel="noopener noreferrer">${escapeHTML(name)}</a>
+    </h3>
+    <p class="project-desc">${escapeHTML(description ?? '설명이 없습니다.')}</p>
+    <div class="project-meta">
+      <span class="project-lang">${escapeHTML(language ?? 'etc')}</span>
+      <span class="project-stars">⭐ ${stargazers_count}</span>
+    </div>
+  </article>
+`;
+
+const renderFilterButtons = () => {
+  const languages = ['All', ...new Set(projectsState.repos.map(({ language }) => language ?? 'etc'))];
+  filterButtons.innerHTML = projectsState.status === 'success'
+    ? languages
+      .map((lang) => `
+        <button type="button" class="filter-btn ${lang === projectsState.filter ? 'active' : ''}" data-lang="${escapeHTML(lang)}">
+          ${escapeHTML(lang)}
+        </button>`)
+      .join('')
+    : '';
+};
+
+const renderProjects = () => {
+  const { status, repos, filter } = projectsState;
+
+  projectsStatus.innerHTML = '';
+  projectsGrid.innerHTML = '';
+
+  if (status === 'loading') {
+    projectsStatus.innerHTML = `
+      <div class="status-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>로딩 중...</p>
+      </div>`;
+  } else if (status === 'error') {
+    projectsStatus.innerHTML = `
+      <div class="status-box status-error">
+        <p>프로젝트를 불러올 수 없습니다.</p>
+        <button type="button" class="btn btn-outline" id="retry-btn">다시 시도</button>
+      </div>`;
+  } else if (status === 'empty') {
+    projectsStatus.innerHTML = `
+      <div class="status-box">
+        <p>표시할 프로젝트가 없습니다.</p>
+      </div>`;
+  } else {
+    const visibleRepos = filter === 'All'
+      ? repos
+      : repos.filter(({ language }) => (language ?? 'etc') === filter);
+    projectsGrid.innerHTML = visibleRepos.map(createCardHTML).join('');
+  }
+
+  renderFilterButtons();
+};
+
+const setProjectsState = (newState) => {
+  Object.assign(projectsState, newState);
+  renderProjects();
+};
+
+const loadProjects = async () => {
+  setProjectsState({ status: 'loading' });
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) {
+      // 403(레이트 리밋), 404(아이디 오류) 등도 에러로 처리
+      throw new Error(`GitHub API 오류: ${response.status}`);
+    }
+    const data = await response.json();
+    const repos = data.filter(({ fork }) => !fork);   // 포크한 저장소 제외
+    setProjectsState({ status: repos.length === 0 ? 'empty' : 'success', repos, filter: 'All' });
+  } catch (error) {
+    console.error(error);
+    setProjectsState({ status: 'error' });
+  }
+};
+
+// 재시도 버튼은 나중에 생기므로 부모에 이벤트 연결 (이벤트 위임)
+projectsStatus.addEventListener('click', (event) => {
+  if (event.target.id === 'retry-btn') loadProjects();
+});
+
+// (보너스) 흐름 4. 필터: 클릭 → filter 상태 변경 → 목록 다시 렌더링
+filterButtons.addEventListener('click', (event) => {
+  const button = event.target.closest('.filter-btn');
+  if (!button) return;
+  setProjectsState({ filter: button.dataset.lang });
+});
+
+loadProjects();
+
 
 // =========================================================
 // 흐름 5. 폼 검사: 입력 → 유효성 상태 변경 → 에러 메시지 표시/숨김
