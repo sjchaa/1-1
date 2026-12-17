@@ -1,40 +1,182 @@
-<html>
-  <head>
-    <!-- 페이지 정보, 스타일, 스크립트 연결 -->
-    <title>나의 포트폴리오</title>
-  </head>
-  <body>
-    <header>
-      <!-- 로고, 사이트 제목 -->
-      <h1><img src="로고.svg" alt="로고"></h1>
-      <nav>
-      <!-- 메뉴 -->
-      <a href=#Hero>홈</a>
-      <a href=#About>소개</a>
-      <a href=#Skills>기술</a>
-      <a href=#Projects>프로젝트</a>
-      <a href=#Contact>연락처</a>
-      <a href=#Footer>푸터</a>
-      </nav>
-    </header>
-    <main>
-      <section>
-        <!-- 섹션 내용 -->
-        <h2 id="Hero">Hero</h2>  다시 확인해야됨
-        <h2 id="About">About</h2>
-        <h2 id="Skills">Skills</h2>
-        <h2 id="Projects">Projects</h2>
-        <h2 id="Contact">Contact</h2>
-        <h2 id="Footer">Footer</h2>          
-      </section>
-      <section>
-        <article>
-          <!-- 독립적인 콘텐츠 -->
-        </article>
-      </section>
-    </main>
-    <footer>
-      <!-- 저작권, 소셜 링크 -->
-    </footer>
-  </body>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="차수정의 포트폴리오 웹사이트입니다.">
+  <title>차수정 | 포트폴리오</title>
+
+  <!-- 글꼴 불러오기: 구글에서 제공하는 무료 한글 글꼴(Noto Sans KR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- 디자인 파일(CSS) 연결: 색, 크기, 배치를 정하는 파일 -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- 동작 파일(JS) 연결: 버튼 클릭 같은 움직임을 담당
+       defer = "HTML을 끝까지 다 읽은 다음에 실행해" 라는 뜻 -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== 맨 위 메뉴바: 로고, 메뉴, 다크 모드 버튼, (휴대폰에서) 햄버거 버튼 ===== -->
+  <header class="header" id="header">
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#hero" class="nav-logo">SuJeong</a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+        <button type="button" class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== 첫 화면: 접속하면 가장 먼저 보이는 인사말과 버튼 ===== -->
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <p class="hero-greeting">Hello!</p>
+        <h1 class="hero-title hero-name">차수정</h1>
+        <p class="hero-typing" id="hero-typing" aria-live="polite"></p>
+        <p class="hero-desc">비전공자로 AI·SW 개발을 처음부터 배우고 있어요. 배운 것을 하나씩 직접 만들어 보는 중입니다.</p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 자기소개: 프로필 사진과 소개 글 ===== -->
+    <section class="section about fade-in" id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+          <img
+            src="images/profile.png"
+            alt="긴 머리에 회색 후드티를 입고 밤에 컴퓨터로 코딩하는 개구리 캐릭터 일러스트"
+            class="about-img"
+            width="240"
+            height="240">
+          <div class="about-text">
+            <p>안녕하세요! 비전공자로 개발 공부를 시작한 차수정입니다. 지금 코디세이 AI 올인원 과정에서 기초부터 차근차근 배우고 있어요.</p>
+            <p>요즘은 웹 개발 기초인 HTML, CSS, JavaScript를 배우고 있어요. 이 사이트는 배운 내용을 직접 써 보며 만든 첫 포트폴리오입니다.</p>
+            <ul class="about-list">
+              <li><strong>요즘 하는 것</strong>: 기초 문법 공부, 작은 페이지 따라 만들기</li>
+              <li><strong>좋아하는 순간</strong>: 내가 쓴 코드가 오류 없이 정상 작동할 때</li>
+              <li><strong>목표</strong>: 작은 것부터 직접 만들며 실력을 쌓아, AI 개발자로 커리어 전환하기</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 할 줄 아는 것(배우는 것) 카드 ===== -->
+    <section class="section skills fade-in" id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-list">
+          <article class="skill-item">
+            <h3 class="skill-name">HTML</h3>
+            <p class="skill-desc">페이지 뼈대 만들기, 시맨틱 태그</p>
+          </article>
+          <article class="skill-item">
+            <h3 class="skill-name">CSS</h3>
+            <p class="skill-desc">색과 배치 꾸미기, 반응형 연습 중</p>
+          </article>
+          <article class="skill-item">
+            <h3 class="skill-name">JavaScript</h3>
+            <p class="skill-desc">버튼 클릭, 폼 검사 등 기초 배우는 중</p>
+          </article>
+          <article class="skill-item">
+            <h3 class="skill-name">Git &amp; GitHub</h3>
+            <p class="skill-desc">코드 올리기, GitHub Pages 배포 해 보기</p>
+          </article>
+          <article class="skill-item">
+            <h3 class="skill-name">AI 도구</h3>
+            <p class="skill-desc">ChatGPT, Gemini, Claude 활용하기</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 내 프로젝트: GitHub에서 내 저장소 목록을 자동으로 가져와 보여줌 ===== -->
+    <section class="section projects fade-in" id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-desc">GitHub 저장소 목록을 실시간으로 불러옵니다.</p>
+
+        <!-- 언어별로 골라 보는 버튼이 들어갈 자리 (JS가 자동으로 채움) -->
+        <div class="filter-buttons" id="filter-buttons" role="group" aria-label="언어별 프로젝트 필터"></div>
+
+        <!-- "로딩 중...", "불러올 수 없습니다" 같은 안내 문구가 들어갈 자리 (JS가 채움) -->
+        <div class="projects-status" id="projects-status" aria-live="polite"></div>
+
+        <!-- 프로젝트 카드들이 들어갈 자리 (불러오기에 성공하면 JS가 채움) -->
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== 문의하기: 이름, 이메일, 메시지 입력 칸 ===== -->
+    <section class="section contact fade-in" id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-desc">궁금한 점이 있다면 편하게 메시지를 남겨 주세요.</p>
+
+        <!-- novalidate = 브라우저가 알아서 하는 검사는 끄고, 내가 만든 JS로 빈칸을 검사하겠다는 뜻 -->
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" placeholder="이름을 입력해 주세요" autocomplete="name">
+            <span class="error-message" id="name-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" placeholder="example@email.com" autocomplete="email">
+            <span class="error-message" id="email-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" rows="5" placeholder="메시지를 입력해 주세요."></textarea>
+            <span class="error-message" id="message-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit">Send</button>
+          <p class="form-success" id="form-success" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== 맨 아래: 저작권 표시와 GitHub 같은 링크 ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 차수정. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/your-github-id" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/your-linkedin-id" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:example@email.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- 맨 위로 가는 버튼: 아래로 300px 이상 내려가면 나타남 -->
+  <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동">↑</button>
+
+</body>
 </html>
