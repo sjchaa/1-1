@@ -94,3 +94,46 @@ scrollTopBtn.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
+// =========================================================
+// 스크롤 애니메이션 (Intersection Observer)
+// =========================================================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(({ isIntersecting, target }) => {
+    if (isIntersecting) {
+      target.classList.add('show');
+      observer.unobserve(target); // 한 번 나타나면 더 볼 필요 없음
+    }
+  });
+}, { threshold: OBSERVER_THRESHOLD });
+
+fadeEls.forEach((el) => observer.observe(el));
+
+// =========================================================
+// (보너스) 타이핑 효과
+// =========================================================
+const startTyping = () => {
+  let textIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  const tick = () => {
+    const text = TYPING_TEXTS[textIndex];
+    charIndex += isDeleting ? -1 : 1;
+    typingEl.textContent = text.slice(0, charIndex);
+
+    let delay = isDeleting ? 50 : 110;
+    if (!isDeleting && charIndex === text.length) {
+      isDeleting = true;
+      delay = 1600;                       // 다 쓰면 잠깐 멈춤
+    } else if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      textIndex = (textIndex + 1) % TYPING_TEXTS.length;
+      delay = 400;
+    }
+    setTimeout(tick, delay);
+  };
+
+  tick();
+};
+
+startTyping();
