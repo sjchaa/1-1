@@ -103,6 +103,8 @@ ul {
 button {
   font: inherit;
   cursor: pointer;
+  -webkit-appearance: none;   /* 휴대폰 브라우저의 기본 버튼 모양 없애기 */
+  appearance: none;
   border: none;
   background: none;
   color: inherit;
@@ -241,15 +243,18 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;      /* 세 줄을 가운데 정렬 */
   gap: 5px;
   width: 40px;
   height: 40px;
-  padding: 0 9px;
+  padding: 0;
 }
 
 .hamburger-line {
   display: block;
+  width: 22px;              /* 줄 길이를 직접 정해서 어느 휴대폰에서도 보이게 */
   height: 2px;
+  flex-shrink: 0;
   border-radius: 1px;
   background-color: var(--color-text);
   transition: transform var(--transition), opacity var(--transition);
