@@ -137,3 +137,64 @@ const startTyping = () => {
 };
 
 startTyping();
+
+// =========================================================
+// 흐름 5. 폼 검사: 입력 → 유효성 상태 변경 → 에러 메시지 표시/숨김
+// =========================================================
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const fields = [
+  { id: 'name', validate: (v) => (v === '' ? '이름을 입력해 주세요.' : '') },
+  {
+    id: 'email',
+    validate: (v) => {
+      if (v === '') return '이메일을 입력해 주세요.';
+      if (!EMAIL_REGEX.test(v)) return '올바른 이메일 형식이 아닙니다. (예: me@example.com)';
+      return '';
+    },
+  },
+  { id: 'message', validate: (v) => (v === '' ? '메시지를 입력해 주세요.' : '') },
+];
+
+// 한 칸 검사하고 결과를 화면에 반영, 통과하면 true
+const validateField = ({ id, validate }) => {
+  const input = document.querySelector(`#${id}`);
+  const errorEl = document.querySelector(`#${id}-error`);
+  const message = validate(input.value.trim());
+
+  errorEl.textContent = message;
+  if (message) {
+    input.classList.add('invalid');
+    input.setAttribute('aria-invalid', 'true');
+  } else {
+    input.classList.remove('invalid');
+    input.removeAttribute('aria-invalid');
+  }
+  return message === '';
+};
+
+// 입력하는 동안: 이미 에러가 난 칸만 다시 검사 (처음부터 빨간 글씨가 뜨지 않게)
+fields.forEach((field) => {
+  const input = document.querySelector(`#${field.id}`);
+  input.addEventListener('input', () => {
+    formSuccess.textContent = '';
+    if (input.classList.contains('invalid')) validateField(field);
+  });
+});
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();   // 새로고침 막기
+
+  const results = fields.map(validateField);
+  const isValid = results.every(Boolean);
+
+  if (!isValid) {
+    const firstInvalid = form.querySelector('.invalid');
+    if (firstInvalid) firstInvalid.focus();
+    return;
+  }
+
+  const name = document.querySelector('#name').value.trim();
+  formSuccess.textContent = `${name}님, 메시지가 전송되었습니다. 감사합니다!`;
+  form.reset();
+});
